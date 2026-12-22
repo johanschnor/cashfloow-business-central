@@ -6,7 +6,8 @@ Spørg Claude, om pengene slår til. Cashfloow læser regnskabet i Microsoft Dyn
 
 - **Privatpersoner er skjult.** Claude ser `[[PERSON_1]]` i stedet for navnet. Kunder af typen Person skjules altid; ellers vurderes navnet, og det kan tage fejl.
 - **Kun læsning.** Cashfloow sender kun GET-kald, og rettighedssættet D365 READ kan ikke skrive.
-- **Telefon, mail og adresser hentes ikke**, og intet gemmes på disken.
+- **Telefon, mail og adresser hentes ikke**, og regnskabet gemmes ikke på disken.
+- **Lokal log:** `~/.cashfloow/audit.jsonl` viser, hvornår hvert værktøj blev kaldt, og hvor mange værdier der blev skjult, aldrig selve værdierne. Slå den fra med `CASHFLOOW_AUDIT_LOG=off`.
 
 ## Opsætning
 

@@ -17,9 +17,10 @@ Not affiliated with Microsoft.
 - **Private persons are hidden.** Claude sees `[[PERSON_1]]` instead of the name, and you can ask on with the code. Company names are shown. Customers of type Person are always hidden; otherwise the name decides, which can be wrong.
 - **Read-only.** Cashfloow only sends GET requests, and the permission set it needs cannot write.
 - **Phone numbers, emails and addresses are never requested.**
-- **No one in between.** Data goes from Business Central to your computer. The results of the analyses go to Claude. Nothing is stored on disk.
+- **No one in between.** Data goes from Business Central to your computer. The results of the analyses go to Claude. The books are not stored on disk.
+- **A local log.** `~/.cashfloow/audit.jsonl` records when each tool was called and how many values were hidden, never the values. `CASHFLOOW_AUDIT_LOG=off` turns it off; a path moves it.
 
-Turn privacy mode off with `CASHFLOOW_PRIVACY=off`. `CASHFLOOW_AUDIT_LOG=/path/to/log.jsonl` writes a log of every call.
+Turn privacy mode off with `CASHFLOOW_PRIVACY=off`.
 
 ## Setup
 
