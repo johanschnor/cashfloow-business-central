@@ -1,0 +1,86 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.johanschnor/cashfloow-business-central",
+  "title": "Cashfloow for Business Central",
+  "description": "Cash forecast, receivables and stock from Dynamics 365 Business Central. Read-only, GDPR-minded.",
+  "repository": {
+    "url": "https://github.com/johanschnor/cashfloow-business-central",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "cashfloow-business-central",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BC_TENANT_ID",
+          "description": "Directory (tenant) ID in Microsoft Entra. Sample data works without it.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "BC_CLIENT_ID",
+          "description": "Application (client) ID of the app registration.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "BC_CLIENT_SECRET",
+          "description": "Client secret value of the app registration.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "BC_ENVIRONMENT",
+          "description": "Business Central environment name.",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "Production"
+        },
+        {
+          "name": "BC_COMPANY",
+          "description": "Only if the environment has several companies.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "BC_BANK_ACCOUNTS",
+          "description": "G/L account numbers of the bank accounts, if they are not recognised.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "BC_VAT_ACCOUNTS",
+          "description": "G/L account numbers of the VAT accounts, if they are not recognised.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "BC_VAT_PERIOD_END_MONTH",
+          "description": "Last month (1-12) of a VAT quarter, for the UK.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "CASHFLOOW_PRIVACY",
+          "description": "Show private persons as codes. Set to off to show names.",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "on"
+        },
+        {
+          "name": "CASHFLOOW_LANG",
+          "description": "en or da.",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "en"
+        }
+      ]
+    }
+  ]
+}

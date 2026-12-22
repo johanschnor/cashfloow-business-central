@@ -1,0 +1,31 @@
+{
+  "name": "cashfloow-business-central",
+  "version": "1.0.0",
+  "mcpName": "io.github.johanschnor/cashfloow-business-central",
+  "description": "MCP server that gives Claude finished analyses of cash flow, receivables, suppliers, sales and stock from Microsoft Dynamics 365 Business Central. Private persons are hidden by default. English or Danish.",
+  "license": "MIT",
+  "author": "johanschnor (https://johanschnor.github.io)",
+  "type": "module",
+  "main": "mcp-server.js",
+  "bin": { "cashfloow-business-central": "mcp-server.js" },
+  "files": ["mcp-server.js", "lib/", "README.md", "README.da.md", "LICENSE"],
+  "scripts": {
+    "start": "node mcp-server.js",
+    "check": "node mcp-server.js --check",
+    "test": "node scripts/test.mjs",
+    "build:mcpb": "node scripts/build-mcpb.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["accounting", "cash-flow", "claude", "business-central", "dynamics-365", "erp", "gdpr", "inventory", "likviditet", "mcp", "mcp-server", "model-context-protocol", "microsoft", "privacy", "receivables"],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "cashfloow": "1.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": { "@anthropic-ai/mcpb": "2.1.2" },
+  "overrides": { "tmp": "^0.2.7" },
+  "repository": { "type": "git", "url": "git+https://github.com/johanschnor/cashfloow-business-central.git" },
+  "homepage": "https://github.com/johanschnor/cashfloow-business-central#readme",
+  "bugs": { "url": "https://github.com/johanschnor/cashfloow-business-central/issues" }
+}

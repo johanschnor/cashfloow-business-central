@@ -1,0 +1,118 @@
+{
+  "manifest_version": "0.3",
+  "name": "cashfloow-business-central",
+  "display_name": "Cashfloow for Business Central",
+  "version": "1.0.0",
+  "description": "Cash forecast, customers tying up cash, vendors, stock and reordering from Dynamics 365 Business Central. Private persons are hidden.",
+  "long_description": "Cashfloow for Business Central gives Claude finished analyses of your books instead of raw data: a 13-week cash forecast with risk, which customers tie up cash or have become slower to pay, bills paid too early, sales forecasts with measured uncertainty, stock and reordering, and possible duplicate invoices.\n\nIt runs on your own computer and only reads: nothing is ever changed in Business Central. Private persons are shown as codes, so Claude does not see their names. Phone numbers, emails and addresses are never requested.\n\nNeeds Business Central online and an app registration in Microsoft Entra with the read-only permission set D365 READ; the README has the steps. Sample data works without it.\n\nNot affiliated with Microsoft.",
+  "author": {
+    "name": "johanschnor",
+    "url": "https://johanschnor.github.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/johanschnor/cashfloow-business-central"
+  },
+  "homepage": "https://github.com/johanschnor/cashfloow-business-central",
+  "license": "MIT",
+  "icon": "icon.png",
+  "keywords": [
+    "business-central",
+    "dynamics-365",
+    "cash-flow",
+    "cash-forecast",
+    "erp",
+    "inventory",
+    "gdpr"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "mcp-server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/mcp-server.js"
+      ],
+      "env": {
+        "BC_TENANT_ID": "${user_config.tenant_id}",
+        "BC_CLIENT_ID": "${user_config.client_id}",
+        "BC_CLIENT_SECRET": "${user_config.client_secret}",
+        "BC_ENVIRONMENT": "${user_config.environment}",
+        "BC_COMPANY": "${user_config.company}",
+        "BC_BANK_ACCOUNTS": "${user_config.bank_accounts}",
+        "BC_VAT_ACCOUNTS": "${user_config.vat_accounts}",
+        "CASHFLOOW_PRIVACY": "${user_config.privacy}",
+        "CASHFLOOW_LANG": "${user_config.english}"
+      }
+    }
+  },
+  "user_config": {
+    "tenant_id": {
+      "type": "string",
+      "title": "Tenant id",
+      "description": "Microsoft Entra: Directory (tenant) ID of the app registration.",
+      "required": false
+    },
+    "client_id": {
+      "type": "string",
+      "title": "Client id",
+      "description": "Microsoft Entra: Application (client) ID of the app registration.",
+      "required": false
+    },
+    "client_secret": {
+      "type": "string",
+      "title": "Client secret",
+      "description": "The secret's value, not its id.",
+      "required": false,
+      "sensitive": true
+    },
+    "environment": {
+      "type": "string",
+      "title": "Environment",
+      "description": "Name of the Business Central environment.",
+      "required": false,
+      "default": "Production"
+    },
+    "company": {
+      "type": "string",
+      "title": "Company (optional)",
+      "description": "Only needed if the environment has more than one company.",
+      "required": false
+    },
+    "bank_accounts": {
+      "type": "string",
+      "title": "Bank accounts (optional)",
+      "description": "G/L account numbers separated by commas. Blank = recognised from the chart of accounts.",
+      "required": false
+    },
+    "vat_accounts": {
+      "type": "string",
+      "title": "VAT accounts (optional)",
+      "description": "G/L account numbers separated by commas. Blank = recognised by name.",
+      "required": false
+    },
+    "privacy": {
+      "type": "boolean",
+      "title": "Hide private persons",
+      "description": "Private persons are shown as codes such as [[PERSON_1]], so Claude never sees the names. Company names are shown. Recommended.",
+      "default": true,
+      "required": false
+    },
+    "english": {
+      "type": "boolean",
+      "title": "English",
+      "description": "Tools and answers in English. Off = Danish.",
+      "default": true,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}
