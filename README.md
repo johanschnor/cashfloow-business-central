@@ -1,5 +1,7 @@
 # Cashfloow for Business Central
 
+[![Cashfloow for Business Central MCP server](https://mcprush.com/badge/cashfloow-for-business-central-mcp/card.svg)](https://mcprush.com/to/cashfloow-for-business-central-mcp?ref=badge)
+
 Ask Claude whether the money will last. Cashfloow reads your books in Microsoft Dynamics 365 Business Central and gives Claude finished analyses instead of raw data. Free, open source (MIT), runs on your own computer. [Dansk vejledning](README.da.md).
 
 - a 13-week cash forecast with risk, the lowest point and what-if scenarios
